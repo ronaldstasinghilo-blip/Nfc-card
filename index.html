@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Your Name - Content Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100dvh;overflow-x:hidden}
+body{background:#0B0014;color:#fff}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--c1,#2D0A4E) 0%,var(--c2,#7B1FA2) 35%,var(--c3,#E1306C) 65%,var(--c4,#F58529) 100%)}
+.bg::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,0.25),transparent 40%),radial-gradient(circle at 90% 30%,rgba(255,0,150,0.4),transparent 40%)}
+.wrap{position:relative;z-index:1;width:100%;min-height:100dvh;max-width:520px;margin:0 auto;padding:16px 16px 30px;display:flex;flex-direction:column}
+.top-bar{display:flex;justify-content:space-between;align-items:center}
+.top-bar b{font-size:11px;letter-spacing:2px;background:rgba(255,255,255,0.95);color:#000;padding:9px 13px;border-radius:20px}
+.top-bar .actions{display:flex;gap:6px}
+.top-bar button{padding:9px 13px;border:none;border-radius:20px;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);color:#fff;font-weight:700;cursor:pointer;font-size:12px;border:1px solid rgba(255,255,255,0.4)}
+.top-bar button.edit-btn{background:#fff;color:#000}
+.profile{text-align:center;padding:18px 0 8px}
+.avatar{width:128px;height:128px;margin:0 auto;border-radius:50%;background:conic-gradient(from 0deg,#F58529,#DD2A7B,#8134AF,#515BD4,#F58529);padding:4px;position:relative;box-shadow:0 0 30px rgba(255,0,150,0.6),0 10px 30px rgba(0,0,0,0.4);cursor:pointer}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block;border:3px solid #fff}
+.avatar .badge{position:absolute;bottom:4px;right:4px;background:#00C853;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:3px solid #fff}
+.avatar .change-hint{position:absolute;inset:0;background:rgba(0,0,0,0.6);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;text-align:center;padding:10px}
+.avatar:hover .change-hint{display:flex}
+.profile h1{font-size:30px;font-weight:900;margin-top:14px;text-shadow:0 2px 10px rgba(0,0,0,0.4)}
+.profile .handle{color:rgba(255,255,255,0.9);font-size:14px;margin-top:5px;font-weight:600}
+.profile .bio{font-size:13.5px;color:rgba(255,255,255,0.95);line-height:1.7;margin-top:12px;padding:0 14px;white-space:pre-line}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:13px}
+.tags span{background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);padding:7px 11px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,0.35)}
+.featured{background:#fff;color:#000;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;margin:16px 0;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.3)}
+.featured .play{width:56px;height:56px;background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.featured b{font-size:14px}
+.featured p{font-size:12px;color:#555;margin-top:3px}
+.featured .arrow{margin-left:auto;font-size:20px;font-weight:900}
+.section-title{font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,0.9);font-weight:800;margin:14px 0 11px;text-transform:uppercase}
+.links{flex:1;display:flex;flex-direction:column;gap:10px}
+.link-card{background:rgba(255,255,255,0.95);color:#111;border-radius:18px;padding:13px;display:flex;align-items:center;gap:13px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+.link-card:active{transform:scale(0.98)}
+.link-card .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;font-weight:900;color:#fff}
+.link-card .info{flex:1;min-width:0}
+.link-card .info b{font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-card .info small{color:#666;font-size:12px}
+.link-card .go{background:#111;color:#fff;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:800;flex-shrink:0}
+.contact{background:rgba(0,0,0,0.35);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:16px;margin-top:14px;text-align:center}
+.contact b{font-size:14.5px}
+.contact p{font-size:12.5px;color:rgba(255,255,255,0.9);margin-top:5px;line-height:1.6}
+.contact button{margin-top:12px;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF);color:#fff;font-weight:800;cursor:pointer;font-size:13px;width:100%}
+.contact button.blue{background:#1877F2}
+.footer{text-align:center;color:rgba(255,255,255,0.85);font-size:11px;margin-top:18px;line-height:1.7}
+.footer b{color:#fff}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 18px;border-radius:20px;font-weight:800;font-size:13px;display:none;z-index:300;box-shadow:0 8px 20px rgba(0,0,0,0.4)}
+/* PASSWORD MODAL */
+#passOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+#passBox{background:#fff;color:#111;width:100%;max-width:360px;border-radius:24px;padding:24px;text-align:center}
+#passBox h2{font-size:20px;font-weight:900}
+#passBox p{font-size:12px;color:#666;margin-top:6px;line-height:1.5}
+#passBox input{width:100%;padding:14px;margin-top:16px;border:2px solid #E5E7EB;border-radius:14px;font-size:18px;text-align:center;letter-spacing:4px;outline:none;font-weight:800}
+#passBox input:focus{border-color:#DD2A7B}
+#passBox .pass-btns{display:flex;gap:8px;margin-top:14px}
+#passBox .pass-btns button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:800;cursor:pointer}
+#passBox .hint{font-size:11px;color:#999;margin-top:12px}
+/* CUSTOMIZE PANEL */
+#editorOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(5px);z-index:150;display:none;align-items:flex-end;justify-content:center}
+#editorPanel{background:#fff;color:#111;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 16px 30px}
+#editorPanel h2{font-size:20px;font-weight:900}
+#editorPanel p.sub{font-size:12px;color:#666;margin-top:4px}
+#editorPanel label{font-size:12px;font-weight:800;display:block;margin:16px 0 6px;color:#333}
+#editorPanel input,#editorPanel textarea,#editorPanel select{width:100%;padding:12px 14px;border:2px solid #E5E7EB;border-radius:12px;font-size:14px;outline:none;background:#F9FAFB}
+#editorPanel textarea{resize:none;height:70px}
+.editor-photo{display:flex;gap:12px;align-items:center;margin-top:12px;background:#F9FAFB;border-radius:14px;padding:12px}
+.editor-photo img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #DD2A7B}
+.editor-photo button{padding:10px 14px;border:none;border-radius:10px;background:#111;color:#fff;font-weight:700;cursor:pointer;font-size:12px}
+.social-item{background:#F9FAFB;border:2px solid #E5E7EB;border-radius:14px;padding:12px;margin-bottom:8px;position:relative}
+.social-item .del{position:absolute;top:8px;right:8px;background:#FEE2E2;color:#DC2626;border:none;width:26px;height:26px;border-radius:50%;cursor:pointer;font-weight:900}
+.social-item input{margin-bottom:6px}
+.color-row{display:flex;gap:8px;margin-top:8px}
+.color-row button{flex:1;height:44px;border-radius:12px;border:3px solid transparent;cursor:pointer;font-size:11px;font-weight:800;color:#fff}
+.color-row button.active{border-color:#111;transform:scale(1.05)}
+.editor-actions{display:flex;gap:8px;margin-top:20px;position:sticky;bottom:0;background:#fff;padding-top:12px}
+.editor-actions button{flex:1;padding:14px;border:none;border-radius:14px;font-weight:800;cursor:pointer;font-size:14px}
+.btn-save{background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF);color:#fff}
+.btn-cancel{background:#E5E7EB;color:#111}
+</style>
+</head>
+<body>
+<div class="bg" id="bgEl"></div>
+<div class="wrap">
+<div class="top-bar">
+<b>✦ CREATOR</b>
+<div class="actions">
+<button onclick="shareAll()">↗ Share</button>
+<button class="edit-btn" onclick="askPassword()">🔒 Customize</button>
+</div>
+</div>
+<div class="profile">
+<div class="avatar" onclick="askPassword()">
+<img id="profilePic" src="https://i.pravatar.cc/300?img=12" alt="Profile">
+<div class="badge">✓</div>
+<div class="change-hint">🔒<br>Locked<br>Tap to Edit</div>
+</div>
+<input type="file" id="picInput" accept="image/*" style="display:none" onchange="changePhoto(this)">
+<h1 id="displayName">YOUR NAME</h1>
+<div class="handle" id="displayHandle">@yourname</div>
+<div class="bio" id="displayBio">Creating short-form content, tutorials & digital projects — all from a mobile phone. New videos every week. Follow for daily content.</div>
+<div class="tags" id="tagsContainer"><span>🎬 Short-Form</span><span>📚 Tutorials</span><span>💻 Tech</span><span>🤖 AI Projects</span></div>
+</div>
+<div class="featured" onclick="openFeatured()">
+<div class="play">▶</div>
+<div><b>LATEST VIDEO</b><p id="latestVideoText">How to Build an AI Pet Using Only Your Phone</p></div>
+<div class="arrow">→</div>
+</div>
+<div class="section-title">Follow Me — All Platforms</div>
+<div class="links" id="linksContainer"></div>
+<div class="contact">
+<b id="contactTitle">Collaboration & Business Inquiries</b>
+<p id="contactText">For shoutouts, collaborations, and business inquiries — send me a message. I reply to all serious inquiries.</p>
+<button onclick="openLinkByUrl(MY_DATA.messenger)">Message on Messenger</button>
+<button class="blue" onclick="openLinkByUrl(MY_DATA.facebook)">Message on Facebook</button>
+</div>
+<div class="footer">
+<b id="footerName">YOUR NAME • Content Creator</b><br>
+Creating content with a mobile phone.<br>
+© 2027 @Kuyadlan. All rights reserved.
+</div>
+</div>
+<!-- PASSWORD BOX -->
+<div id="passOverlay" onclick="if(event.target===this) closePass()">
+<div id="passBox">
+<div style="font-size:40px;">🔒</div>
+<h2>Enter Password</h2>
+<p>This page is locked.<br>Only you can customize it.</p>
+<input id="passInput" type="password" placeholder="••••" maxlength="10">
+<div class="pass-btns">
+<button onclick="closePass()" style="background:#E5E7EB;color:#111;">Cancel</button>
+<button onclick="checkPassword()" style="background:#111;color:#fff;">Unlock 🔓</button>
+</div>
+<p class="hint">Default password: <b>1234</b><br>Change it inside Customize Panel for security!</p>
+</div>
+</div>
+<!-- CUSTOMIZE PANEL -->
+<div id="editorOverlay" onclick="if(event.target===this) closeEditor()">
+<div id="editorPanel">
+<h2>🎨 Customize Your Own</h2>
+<p class="sub">Everything here is editable. Only you can see this - password protected!</p>
+<div class="editor-photo">
+<img id="editorPreview" src="https://i.pravatar.cc/300?img=12">
+<div><b style="font-size:13px;">Profile Photo</b><br><small style="color:#666;">Pick from Gallery</small><br><button onclick="document.getElementById('picInput').click()" style="margin-top:6px;">📸 Change Photo</button></div>
+</div>
+<label>YOUR NAME</label><input id="editName" placeholder="Ex: PIXEL BRO">
+<label>USERNAME</label><input id="editHandle" placeholder="Ex: @pixelbro">
+<label>TAGS (Separate with comma)</label><input id="editTags" placeholder="Ex: Short-Form, Tutorials, Tech">
+<label>BIO</label><textarea id="editBio" placeholder="Your bio..."></textarea>
+<label>LATEST VIDEO TITLE</label><input id="editVideo" placeholder="Your latest video...">
+<label>LATEST VIDEO LINK</label><input id="editVideoLink" placeholder="https://youtube.com/...">
+<label>🔒 CHANGE PASSWORD (For Security)</label><input id="editPassword" placeholder="New password - Ex: 9999" maxlength="10">
+<label>🎨 THEME COLOR</label>
+<div class="color-row">
+<button data-theme="instagram" onclick="selectTheme('instagram',this)" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);">Instagram</button>
+<button data-theme="ocean" onclick="selectTheme('ocean',this)" style="background:linear-gradient(135deg,#00C6FF,#0072FF);">Ocean</button>
+<button data-theme="fire" onclick="selectTheme('fire',this)" style="background:linear-gradient(135deg,#FF416C,#FF4B2B);">Fire</button>
+<button data-theme="forest" onclick="selectTheme('forest',this)" style="background:linear-gradient(135deg,#11998E,#38EF7D);">Forest</button>
+<button data-theme="dark" onclick="selectTheme('dark',this)" style="background:linear-gradient(135deg,#232526,#414345);">Dark</button>
+</div>
+<label>📱 YOUR SOCIAL MEDIA ACCOUNTS - Customize / Add / Delete</label>
+<div id="socialsEditor"></div>
+<button onclick="addSocial()" style="width:100%;padding:12px;border:2px dashed #DD2A7B;border-radius:12px;background:#FFF5F7;color:#DD2A7B;font-weight:800;cursor:pointer;margin-top:8px;">➕ Add New Social Media</button>
+<div class="editor-actions">
+<button class="btn-cancel" onclick="closeEditor()">Cancel</button>
+<button class="btn-save" onclick="saveProfile()">✅ Save All</button>
+</div>
+<p style="font-size:11px;color:#999;text-align:center;margin-top:10px;">Saved on this device. Share your link after saving.</p>
+</div>
+</div>
+<div id="toast">Saved!</div>
+<script>
+let THEMES = {
+  instagram: ["#2D0A4E","#7B1FA2","#E1306C","#F58529"],
+  ocean: ["#001F3F","#0072FF","#00C6FF","#00FFCC"],
+  fire: ["#2B0000","#FF416C","#FF4B2B","#FFC107"],
+  forest: ["#002B1A","#11998E","#38EF7D","#A8E063"],
+  dark: ["#000000","#232526","#414345","#888888"]
+};
+let DEFAULT_DATA = {
+  displayName: "YOUR NAME",
+  handle: "@yourname",
+  tags: "Short-Form, Tutorials, Tech, AI Projects",
+  bio: "Creating short-form content, tutorials & digital projects — all from a mobile phone. New videos every week. Follow for daily content.",
+  video: "How to Build an AI Pet Using Only Your Phone",
+  videoLink: "https://youtube.com/@yourname",
+  messenger: "https://m.me/yourname",
+  facebook: "https://facebook.com/yourname",
+  password: "1234",
+  theme: "instagram",
+  profilePic: "https://i.pravatar.cc/300?img=12",
+  myLink: "https://yourlink.com",
+  socials: [
+    {name:"YouTube", handle:"@yourname • Tutorials & Projects", url:"https://youtube.com/@yourname", icon:"▶", color:"#FF0000", btn:"Subscribe"},
+    {name:"Facebook", handle:"@yourname • Reels & Updates", url:"https://facebook.com/yourname", icon:"f", color:"#1877F2", btn:"Follow"},
+    {name:"TikTok", handle:"@yourname • Daily Short-Form Videos", url:"https://tiktok.com/@yourname", icon:"♪", color:"#000000", btn:"Follow"},
+    {name:"Messenger", handle:"Direct Message • Business Inquiries", url:"https://m.me/yourname", icon:"✉", color:"#0084FF", btn:"Message"},
+    {name:"GitHub", handle:"@yourname • Projects & Source Code", url:"https://github.com/yourname", icon:"G", color:"#111111", btn:"View"},
+    {name:"Instagram", handle:"@yourname • Behind The Scenes", url:"https://instagram.com/yourname", icon:"◎", color:"#DD2A7B", btn:"Follow"}
+  ]
+};
+let MY_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+try{
+  let saved = localStorage.getItem('myCustomLanding');
+  if(saved) MY_DATA = {...DEFAULT_DATA, ...JSON.parse(saved)};
+}catch(e){}
+// Kung walang laman ang nakasave na password, gamitin ang default
+if(!MY_DATA.password) MY_DATA.password = DEFAULT_DATA.password;
+let selectedTheme = MY_DATA.theme || "instagram";
+function applyData(){
+  document.getElementById('displayName').innerText = MY_DATA.displayName;
+  document.getElementById('displayHandle').innerText = MY_DATA.handle;
+  document.getElementById('displayBio').innerText = MY_DATA.bio;
+  document.getElementById('latestVideoText').innerText = MY_DATA.video;
+  document.getElementById('footerName').innerText = MY_DATA.displayName + " • Content Creator";
+  document.getElementById('profilePic').src = MY_DATA.profilePic;
+  document.getElementById('editorPreview').src = MY_DATA.profilePic;
+  let tags = MY_DATA.tags.split(',').map(t=>t.trim()).filter(t=>t);
+  document.getElementById('tagsContainer').innerHTML = tags.map(t=>`<span>${t}</span>`).join('');
+  let theme = THEMES[MY_DATA.theme] || THEMES.instagram;
+  let bg = document.getElementById('bgEl');
+  bg.style.background = `linear-gradient(180deg,${theme[0]} 0%,${theme[1]} 35%,${theme[2]} 65%,${theme[3]} 100%)`;
+  let container = document.getElementById('linksContainer');
+  container.innerHTML = MY_DATA.socials.map((s,i)=>`
+    <div class="link-card" onclick="openLinkByUrl(MY_DATA.socials[${i}].url)">
+      <div class="icon" style="background:${s.color};">${s.icon}</div>
+      <div class="info"><b>${s.name}</b><small>${s.handle}</small></div>
+      <div class="go">${s.btn}</div>
+    </div>
+  `).join('');
+}
+function askPassword(){
+  document.getElementById('passOverlay').style.display = 'flex';
+  document.getElementById('passInput').value = '';
+  setTimeout(()=> document.getElementById('passInput').focus(), 100);
+}
+function closePass(){ document.getElementById('passOverlay').style.display = 'none'; }
+function checkPassword(){
+  let input = document.getElementById('passInput').value;
+  if(input === MY_DATA.password){
+    closePass();
+    openEditor();
+  } else {
+    alert("❌ Wrong password! Try again.\nDefault is 1234 if you haven't changed it.");
+    document.getElementById('passInput').value = '';
+  }
+}
+function openEditor(){
+  document.getElementById('editName').value = MY_DATA.displayName;
+  document.getElementById('editHandle').value = MY_DATA.handle;
+  document.getElementById('editTags').value = MY_DATA.tags;
+  document.getElementById('editBio').value = MY_DATA.bio;
+  document.getElementById('editVideo').value = MY_DATA.video;
+  document.getElementById('editVideoLink').value = MY_DATA.videoLink;
+  document.getElementById('editPassword').value = MY_DATA.password;
+  document.getElementById('editorPreview').src = MY_DATA.profilePic;
+  selectedTheme = MY_DATA.theme;
+  renderSocialsEditor();
+  document.querySelectorAll('.color-row button').forEach(b=> b.classList.toggle('active', b.dataset.theme===selectedTheme));
+  document.getElementById('editorOverlay').style.display = 'flex';
+}
+function closeEditor(){ document.getElementById('editorOverlay').style.display = 'none'; }
+function selectTheme(theme, el){
+  selectedTheme = theme;
+  document.querySelectorAll('.color-row button').forEach(b=> b.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+function renderSocialsEditor(){
+  let el = document.getElementById('socialsEditor');
+  el.innerHTML = MY_DATA.socials.map((s,i)=>`
+    <div class="social-item">
+      <button class="del" onclick="deleteSocial(${i})">✕</button>
+      <label style="margin-top:0;">${s.name} - Name</label>
+      <input data-field="name" data-index="${i}" value="${s.name}" placeholder="Ex: YouTube">
+      <input data-field="handle" data-index="${i}" value="${s.handle}" placeholder="Ex: @yourname • Description">
+      <input data-field="url" data-index="${i}" value="${s.url}" placeholder="https://...">
+      <div style="display:flex;gap:6px;">
+        <input data-field="icon" data-index="${i}" value="${s.icon}" placeholder="Icon: ▶ f ♪" style="width:70px;text-align:center;">
+        <input data-field="btn" data-index="${i}" value="${s.btn}" placeholder="Button: Follow" style="flex:1;">
+        <input type="color" data-field="color" data-index="${i}" value="${s.color.startsWith('#')?s.color:'#DD2A7B'}" style="width:50px;padding:2px;">
+      </div>
+    </div>
+  `).join('');
+  // Live update habang nagta-type ka
+  el.querySelectorAll('input').forEach(inp=>{
+    inp.oninput = ()=>{
+      let idx = parseInt(inp.dataset.index);
+      let field = inp.dataset.field;
+      MY_DATA.socials[idx][field] = inp.value;
+    };
+  });
+}
+function addSocial(){
+  MY_DATA.socials.push({name:"New Platform", handle:"@yourname • New", url:"https://", icon:"🔗", color:"#DD2A7B", btn:"Follow"});
+  renderSocialsEditor();
+  showToast("➕ New social added! Fill it up!");
+}
+function deleteSocial(i){
+  if(confirm("Delete " + MY_DATA.socials[i].name + "?")){
+    MY_DATA.socials.splice(i,1);
+    renderSocialsEditor();
+  }
+}
+function saveProfile(){
+  MY_DATA.displayName = document.getElementById('editName').value || "YOUR NAME";
+  MY_DATA.handle = document.getElementById('editHandle').value || "@yourname";
+  MY_DATA.tags = document.getElementById('editTags').value;
+  MY_DATA.bio = document.getElementById('editBio').value;
+  MY_DATA.video = document.getElementById('editVideo').value;
+  MY_DATA.videoLink = document.getElementById('editVideoLink').value;
+  let newPass = document.getElementById('editPassword').value;
+  if(newPass) MY_DATA.password = newPass;
+  MY_DATA.theme = selectedTheme;
+  // Update facebook/messenger for contact buttons
+  let fb = MY_DATA.socials.find(s=> s.name.toLowerCase().includes('facebook'));
+  let ms = MY_DATA.socials.find(s=> s.name.toLowerCase().includes('messenger'));
+  if(fb) MY_DATA.facebook = fb.url;
+  if(ms) MY_DATA.messenger = ms.url;
+  try{ localStorage.setItem('myCustomLanding', JSON.stringify(MY_DATA)); }catch(e){}
+  applyData();
+  closeEditor();
+  showToast("✅ Saved! All your changes are live!");
+}
+function changePhoto(input){
+  if(input.files && input.files[0]){
+    let reader = new FileReader();
+    reader.onload = function(e){
+      MY_DATA.profilePic = e.target.result;
+      try{ localStorage.setItem('myCustomLanding', JSON.stringify(MY_DATA)); }catch(err){}
+      applyData();
+      showToast("📸 Profile photo updated! Locked & saved!");
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+function openLinkByUrl(url){
+  if(!url || url==="https://" || url.includes("yourname")){
+    if(confirm("Hindi pa nailagay yung link na to. Gusto mo i-customize ngayon? (Need password)")) askPassword();
+    return;
+  }
+  window.open(url, "_blank");
+}
+function openFeatured(){ openLinkByUrl(MY_DATA.videoLink); }
+function shareAll(){
+  let link = (MY_DATA.myLink && !MY_DATA.myLink.includes("yourlink")) ? MY_DATA.myLink : location.href;
+  let text = "Follow me — All my accounts in one place.\n" + link;
+  if(navigator.share) navigator.share({title: MY_DATA.displayName + " - Content Creator", text: text, url: link});
+  else navigator.clipboard.writeText(link).then(()=> showToast("Link copied!"));
+}
+function showToast(msg){
+  let t = document.getElementById('toast');
+  t.style.display = 'block';
+  t.innerText = msg;
+  setTimeout(()=> t.style.display='none', 2500);
+}
+// Enter key sa password
+document.getElementById('passInput').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPassword(); });
+applyData();
+</script>
+</body>
+</html>
